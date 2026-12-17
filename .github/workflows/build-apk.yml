@@ -19,7 +19,9 @@ jobs:
           cache: true
 
       - name: Generate Android scaffold
-        run: flutter create --platforms=android --project-name jws_custom_app .
+        run: |
+          flutter create --platforms=android --project-name jws_custom_app .
+          rm -f test/widget_test.dart
 
       - name: Ensure Android permissions
         run: |
